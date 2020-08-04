@@ -85,6 +85,7 @@ except ImportError:
 import synapse.util  # noqa: E402
 
 __version__ = synapse.util.SYNAPSE_VERSION
+__version__ += ".igalia.1"
 
 if bool(os.environ.get("SYNAPSE_TEST_PATCH_LOG_CONTEXTS", False)):
     # We import here so that we don't have to install a bunch of deps when
