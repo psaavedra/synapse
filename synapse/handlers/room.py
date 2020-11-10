@@ -1595,6 +1595,9 @@ class RoomCreationHandler:
         )
         current_state_group = event_to_state[member_event_id]
 
+        # Strip RoomEncryption events
+        pl_content = initial_state.pop((EventTypes.RoomEncryption, ""), None)
+
         events_to_send = []
         # We treat the power levels override specially as this needs to be one
         # of the first events that get sent into a room.
